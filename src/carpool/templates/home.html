@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Commuter Carpool Board</h1>
+  <p>Share the ride to campus. Drivers offer free seats, passengers search and book, and phone
+     numbers are only revealed after the driver confirms your seat.</p>
+  <a class="btn" href="{{ url_for('main.register') }}">Create an account</a>
+  <a class="btn secondary" href="{{ url_for('main.login') }}">Log in</a>
+</div>
+{% endblock %}

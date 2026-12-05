@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>My profile</h1>
+  <p><strong>Email:</strong> {{ current_user.email }}<br>
+     <strong>Role:</strong> {{ current_user.role }}</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{ form['name'] }}">
+    <label for="phone">Phone number</label>
+    <input id="phone" name="phone" value="{{ form['phone'] }}">
+    <p class="muted">Your phone number is shared only after a booking is confirmed.</p>
+    <button class="btn" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}

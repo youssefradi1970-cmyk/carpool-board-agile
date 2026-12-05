@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Moderation{% endblock %}
+{% block content %}
+<h1>Moderation: all rides</h1>
+{% if not rides %}
+  <div class="card">No rides yet.</div>
+{% else %}
+<table>
+  <tr><th>Driver</th><th>Area</th><th>Departure</th><th>Seats</th><th>Active bookings</th><th>Status</th><th></th></tr>
+  {% for r in rides %}
+  <tr>
+    <td>{{ r.driver_name }}</td><td>{{ r.area }}</td><td>{{ r.departure_time|dt }}</td>
+    <td>{{ r.free_seats }} / {{ r.total_seats }}</td><td>{{ r.active_bookings }}</td>
+    <td><span class="status {{ r.status }}">{{ r.status }}</span></td>
+    <td>
+      {% if r.status != 'removed' %}
+      <form class="inline" method="post" action="{{ url_for('main.admin_remove_ride', ride_id=r.id) }}"
+            onsubmit="return confirm('Remove this ride, cancel its bookings and notify everyone?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn small danger" type="submit">Remove</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

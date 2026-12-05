@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My rides{% endblock %}
+{% block content %}
+<h1>My rides</h1>
+{% if not rides %}
+  <div class="card">You have not offered any rides yet. <a href="{{ url_for('main.new_ride') }}">Offer one</a>.</div>
+{% else %}
+<table>
+  <tr><th>Area</th><th>Departure</th><th>Free seats</th><th>Status</th><th>Pending</th><th></th></tr>
+  {% for r in rides %}
+  <tr>
+    <td>{{ r.area }}</td>
+    <td>{{ r.departure_time|dt }}</td>
+    <td>{{ r.free_seats }} / {{ r.total_seats }}</td>
+    <td><span class="status {{ r.status }}">{{ r.status }}</span></td>
+    <td>{% if r.pending_count %}<strong>{{ r.pending_count }}</strong>{% else %}0{% endif %}</td>
+    <td>
+      <a class="btn small" href="{{ url_for('main.ride_detail', ride_id=r.id) }}">Open</a>
+      {% if r.status == 'active' and r.departure_time > now %}
+        <a class="btn small secondary" href="{{ url_for('main.edit_ride', ride_id=r.id) }}">Edit</a>
+        <form class="inline" method="post" action="{{ url_for('main.cancel_ride', ride_id=r.id) }}"
+              onsubmit="return confirm('Cancel this ride and all its bookings?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn small danger" type="submit">Cancel ride</button>
+        </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit ride{% else %}Offer a ride{% endif %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{% if editing %}Edit ride{% else %}Offer a ride{% endif %}</h1>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="area">Area (where you start)</label>
+    <input id="area" name="area" value="{{ form.get('area', '') }}" placeholder="e.g. Nasr City">
+    <label for="departure_time">Departure time</label>
+    <input id="departure_time" name="departure_time" type="datetime-local"
+           value="{{ form.get('departure_time', '') }}">
+    <label for="seats">{% if editing %}Total seats{% else %}Free seats{% endif %}</label>
+    <input id="seats" name="seats" type="number" min="1" max="8" value="{{ form.get('seats', '') }}">
+    <button class="btn" type="submit">{% if editing %}Save{% else %}Post Ride{% endif %}</button>
+  </form>
+</div>
+{% endblock %}

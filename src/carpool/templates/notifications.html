@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
+{% if not items %}
+  <div class="card">No notifications yet.</div>
+{% endif %}
+{% for n in items %}
+<div class="card {% if not n.is_read %}unread{% endif %}">
+  {{ n.message }}<br><span class="muted">{{ n.created_at|dt }}</span>
+</div>
+{% endfor %}
+{% endblock %}

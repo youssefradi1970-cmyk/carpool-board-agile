@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1>
+{% if not bookings %}
+  <div class="card" id="no-bookings">You have no bookings yet. <a href="{{ url_for('main.search') }}">Find a ride</a>.</div>
+{% else %}
+<table>
+  <tr><th>Area</th><th>Departure</th><th>Driver</th><th>Status</th><th>Driver's phone</th><th></th></tr>
+  {% for b in bookings %}
+  <tr>
+    <td><a href="{{ url_for('main.ride_detail', ride_id=b.ride_id) }}">{{ b.area }}</a></td>
+    <td>{{ b.departure_time|dt }}</td>
+    <td>{{ b.driver_name }}</td>
+    <td><span class="status {{ b.status }}">{{ b.status }}</span></td>
+    <td>{% if b.driver_phone %}<span class="phone">{{ b.driver_phone }}</span>{% else %}<span class="muted">hidden</span>{% endif %}</td>
+    <td>
+      {% if b.status in ('pending', 'confirmed') and b.departure_time > now %}
+      <form class="inline" method="post" action="{{ url_for('main.cancel_booking', booking_id=b.id) }}"
+            onsubmit="return confirm('Cancel this booking?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn small danger" type="submit">Cancel</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

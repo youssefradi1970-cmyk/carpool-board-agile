@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Hello, {{ current_user.name }}</h1>
+<p class="muted">Signed in as {{ current_user.role }}.</p>
+{% if current_user.role == 'driver' %}
+<div class="card">
+  <h2>Your rides</h2>
+  <p>{{ stats.upcoming_rides }} upcoming ride(s), {{ stats.pending_requests }} request(s) waiting for you.</p>
+  <a class="btn" href="{{ url_for('main.new_ride') }}">Offer a ride</a>
+  <a class="btn secondary" href="{{ url_for('main.my_rides') }}">My rides</a>
+</div>
+{% endif %}
+{% if current_user.role != 'admin' %}
+<div class="card">
+  <h2>Find a ride</h2>
+  <p>You have {{ stats.active_bookings }} active booking(s).</p>
+  <a class="btn" href="{{ url_for('main.search') }}">Search rides</a>
+  <a class="btn secondary" href="{{ url_for('main.my_bookings') }}">My bookings</a>
+</div>
+{% else %}
+<div class="card">
+  <h2>Moderation</h2>
+  <a class="btn" href="{{ url_for('main.admin_rides') }}">Review all rides</a>
+</div>
+{% endif %}
+{% endblock %}

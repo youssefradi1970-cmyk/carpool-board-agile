@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Find a ride{% endblock %}
+{% block content %}
+<h1>Find a ride</h1>
+<form class="card" method="get">
+  <div class="row">
+    <div><label for="area">Area</label>
+      <input id="area" name="area" value="{{ area }}" placeholder="e.g. Nasr City"></div>
+    <div><label for="time_from">From</label>
+      <input id="time_from" name="time_from" type="datetime-local" value="{{ time_from }}"></div>
+    <div><label for="time_to">To (latest departure)</label>
+      <input id="time_to" name="time_to" type="datetime-local" value="{{ time_to }}"></div>
+  </div>
+  <button class="btn" type="submit">Search</button>
+</form>
+{% if not rides %}
+  <div class="card" id="no-results">No rides found. Try another area or a wider time window.</div>
+{% else %}
+<table>
+  <tr><th>Area</th><th>Departure</th><th>Free seats</th><th>Driver</th><th></th></tr>
+  {% for r in rides %}
+  <tr>
+    <td>{{ r.area }}</td><td>{{ r.departure_time|dt }}</td><td>{{ r.free_seats }}</td>
+    <td>{{ r.driver_name }}</td>
+    <td><a class="btn small" href="{{ url_for('main.ride_detail', ride_id=r.id) }}">Details</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Ride details{% endblock %}
+{% block content %}
+<h1>Ride details</h1>
+<div class="card">
+  <p><strong>Area:</strong> {{ ride.area }}<br>
+     <strong>Departure:</strong> {{ ride.departure_time|dt }}<br>
+     <strong>Free seats:</strong> {{ ride.free_seats }} of {{ ride.total_seats }}<br>
+     <strong>Driver:</strong> {{ ride.driver_name }}<br>
+     <strong>Status:</strong> <span class="status {{ ride.status }}">{{ ride.status }}</span>
+     {% if departed %}<span class="muted">(departed)</span>{% endif %}</p>
+
+  {% if is_driver %}
+    {% if ride.status == 'active' and not departed %}
+      <a class="btn secondary" href="{{ url_for('main.edit_ride', ride_id=ride.id) }}">Edit ride</a>
+    {% endif %}
+  {% else %}
+    {% for b in mine %}
+      <div>Your booking: <span class="status {{ b.status }}">{{ b.status }}</span>
+        {% if b.driver_phone %}<br>Driver's phone: <span class="phone">{{ b.driver_phone }}</span>{% endif %}
+        {% if b.status in ('pending', 'confirmed') and not departed %}
+        <form class="inline" method="post" action="{{ url_for('main.cancel_booking', booking_id=b.id) }}"
+              onsubmit="return confirm('Cancel this booking?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn small danger" type="submit">Cancel booking</button>
+        </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+    {% if can_request %}
+    <form method="post" action="{{ url_for('main.book', ride_id=ride.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn" type="submit">Request Seat</button>
+    </form>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% if is_driver %}
+<h2>Bookings on this ride</h2>
+{% if not bookings %}
+  <div class="card">No booking requests yet.</div>
+{% endif %}
+{% for b in bookings %}
+<div class="card {% if b.status == 'pending' %}highlight{% endif %}">
+  <strong>{{ b.passenger_name }}</strong>
+  <span class="status {{ b.status }}">{{ b.status }}</span>
+  {% if b.status == 'pending' %}<strong> - needs your action</strong>{% endif %}
+  {% if b.phone %}<br>Phone: <span class="phone">{{ b.phone }}</span>{% endif %}
+  {% if b.status == 'pending' %}
+  <div>
+    <form class="inline" method="post" action="{{ url_for('main.confirm_booking', booking_id=b.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn small" type="submit">Confirm</button>
+    </form>
+    <form class="inline" method="post" action="{{ url_for('main.reject_booking', booking_id=b.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn small danger" type="submit">Reject</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

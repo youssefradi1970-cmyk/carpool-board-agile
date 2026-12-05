@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Commuter Carpool Board{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('main.index') }}">Carpool Board</a>
+  {% if current_user %}
+    {% if current_user.role == 'driver' %}
+      <a href="{{ url_for('main.new_ride') }}">Offer a ride</a>
+      <a href="{{ url_for('main.my_rides') }}">My rides</a>
+    {% endif %}
+    {% if current_user.role != 'admin' %}
+      <a href="{{ url_for('main.search') }}">Find a ride</a>
+      <a href="{{ url_for('main.my_bookings') }}">My bookings</a>
+    {% else %}
+      <a href="{{ url_for('main.admin_rides') }}">Moderation</a>
+    {% endif %}
+    <span class="spacer"></span>
+    <a id="notif-link" href="{{ url_for('main.notifications') }}">Notifications
+      {% if unread %}<span class="badge" id="unread-count">{{ unread }}</span>{% endif %}</a>
+    <a href="{{ url_for('main.profile') }}">{{ current_user.name }}</a>
+    <form method="post" action="{{ url_for('main.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="link" type="submit">Log out</button>
+    </form>
+  {% else %}
+    <span class="spacer"></span>
+    <a href="{{ url_for('main.login') }}">Log in</a>
+    <a href="{{ url_for('main.register') }}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
