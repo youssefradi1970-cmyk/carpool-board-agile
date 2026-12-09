@@ -1,6 +1,6 @@
-# User Feedback (Sprint 3)
+# User Feedback (Sprint 3 / Sprint 4)
 
-Collect feedback from at least 3 real users trying the MVP (use test data only).
+Real users tried the live MVP at https://joeradi.pythonanywhere.com/ using test accounts.
 
 # User Feedback (Sprint 3 / Sprint 4)
 
