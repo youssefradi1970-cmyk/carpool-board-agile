@@ -1,4 +1,6 @@
 # Commuter Carpool Board
+**Jira board:** https://youssefradi1970.atlassian.net/jira/software/projects/CCB/boards/34/backlog
+**Live app:** https://joeradi.pythonanywhere.com/
 
 Web app where **drivers** offer rides, **passengers** search and book seats, and **admins**
 moderate rides. Phone numbers are shown only after a booking is confirmed.
